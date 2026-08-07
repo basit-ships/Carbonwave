@@ -1,0 +1,17 @@
+.wrap {
+  width: 100%;
+  line-height: 0;
+  background: transparent;
+}
+
+.svg {
+  width: 100%;
+  height: 48px;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .svg {
+    height: 32px;
+  }
+}

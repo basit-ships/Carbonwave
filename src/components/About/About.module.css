@@ -1,0 +1,85 @@
+.about {
+  background: var(--sage-50);
+  padding-bottom: var(--section-pad);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+  padding-top: 56px;
+}
+
+.imageCluster {
+  position: relative;
+  padding-bottom: 32px;
+}
+
+.imgPrimary {
+  width: 100%;
+  border-radius: var(--radius);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.imgSecondary {
+  position: absolute;
+  right: -12px;
+  bottom: -32px;
+  width: 55%;
+  border: 5px solid var(--white);
+  border-radius: var(--radius);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  box-shadow: 0 16px 32px rgba(10, 37, 64, 0.16);
+}
+
+.title {
+  font-size: clamp(1.8rem, 4vw, 2.3rem);
+  margin-top: 12px;
+}
+
+.paragraph {
+  margin-top: 18px;
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+.credentials {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 32px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+
+.credential {
+  display: flex;
+  flex-direction: column;
+}
+
+.credStat {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.6rem;
+  color: var(--ink-900);
+}
+
+.credLabel {
+  font-size: 0.82rem;
+  color: var(--slate-400);
+  margin-top: 2px;
+  max-width: 140px;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 0.9fr 1fr;
+    gap: 64px;
+    padding-top: 88px;
+  }
+  .imageCluster {
+    padding-bottom: 48px;
+  }
+}

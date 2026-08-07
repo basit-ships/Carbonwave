@@ -1,0 +1,157 @@
+.footer {
+  background: var(--ink-900);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 20px 0px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  padding: 25px;
+}
+
+.brandCol {
+  max-width: 320px;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--white);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
+}
+
+.wordmarkSub {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: #7c8ba0;
+  margin-top: 6px;
+}
+
+.logoImg {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+.tagline {
+  color: #a9bacd;
+  font-size: 0.88rem;
+  margin-top: 16px;
+  line-height: 1.5;
+}
+
+.socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.socialButton {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  color: #c9d6e4;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    background 0.25s ease;
+}
+
+.socialButton:hover {
+  border-color: var(--green-300);
+  color: var(--green-300);
+  background: rgba(111, 207, 151, 0.08);
+}
+
+.linkCol {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.colHeading {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7c8ba0;
+  margin: 0 0 2px;
+}
+
+.linkCol a {
+  color: #c9d6e4;
+  font-size: 0.92rem;
+  width: fit-content;
+}
+
+.linkCol a:hover {
+  color: var(--green-300);
+}
+
+.address {
+  color: #c9d6e4;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.legalBar {
+  padding-top: 10px;
+  display: flex;
+  gap: 14px;
+  /* padding-top: 24px; */
+  /* padding-bottom: 32px; */
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.legalBar p {
+  width: 100%;
+  color: #7c8ba0;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.legalLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.legalLinks a {
+  color: #7c8ba0;
+  font-size: 0.8rem;
+}
+
+.legalLinks a:hover {
+  color: var(--green-300);
+}
+
+@media (min-width: 700px) {
+  .grid {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 32px;
+  }
+}
+
+@media (min-width: 760px) {
+  .legalBar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}

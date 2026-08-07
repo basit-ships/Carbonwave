@@ -1,0 +1,143 @@
+.services {
+  background: var(--white);
+  padding: var(--section-pad) 0;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+  will-change: opacity, transform;
+}
+
+.header {
+  max-width: 720px;
+  margin-bottom: 48px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+  will-change: opacity, transform;
+}
+
+.title {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  margin-top: 12px;
+}
+
+.intro {
+  margin-top: 16px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--sage-50);
+  border: 1px solid rgba(10, 37, 64, 0.06);
+  border-radius: var(--radius);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    box-shadow 0.25s ease;
+  will-change: opacity, transform;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(10, 37, 64, 0.1);
+}
+
+.services:global(.is-visible),
+.header:global(.is-visible),
+.card:global(.is-visible) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+}
+
+.icon {
+  font-size: 1.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--white);
+  margin-bottom: 16px;
+}
+
+.cardTitle {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+
+.cardText {
+  line-height: 1.7;
+  font-size: 0.95rem;
+  color: rgba(10, 37, 64, 0.8);
+}
+
+.highlights {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.highlights li {
+  position: relative;
+  padding-left: 18px;
+  color: rgba(10, 37, 64, 0.8);
+  font-size: 0.95rem;
+}
+
+.highlights li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-weight: 700;
+}
+
+@media (min-width: 800px) {
+  .card {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .image {
+    width: 42%;
+    min-height: 100%;
+  }
+
+  .content {
+    width: 58%;
+    justify-content: center;
+  }
+}

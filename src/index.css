@@ -1,0 +1,127 @@
+/* =========================================================
+   DESIGN TOKENS — change these to re-theme the entire site
+   ========================================================= */
+:root {
+  /* Color */
+  --ink-900: #0a2540; /* deep navy — primary dark */
+  --ink-800: #85abd1; /* deep navy — primary dark */
+  --ink-700: #123a63; /* navy gradient stop */
+  --green-600: #158a4a; /* brand green — CTAs, accents */
+  --green-500: #1fa05a; /* brand green — lighter */
+  --green-300: #6fcf97; /* mint — highlights, hovers */
+  --sage-50: #f2f8f5; /* light section background */
+  --slate-600: #45566b; /* body copy */
+  --slate-400: #7c8ba0; /* muted text */
+  --white: #ffffff;
+  --red-warn: #d84c4c; /* used only in the emissions-curve motif */
+
+  /* Type */
+  --font-display: "Sora", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  /* Layout */
+  --max-width: 1200px;
+  --section-pad: clamp(64px, 10vw, 120px);
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--slate-600);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--ink-900);
+  margin: 0;
+  line-height: 1.15;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Visible keyboard focus everywhere — accessibility floor */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--green-300);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Scroll-fade utility, toggled by useScrollFade hook */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+.fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green-600);
+  font-weight: 600;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--green-600), var(--ink-700));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

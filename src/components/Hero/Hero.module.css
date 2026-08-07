@@ -1,0 +1,154 @@
+.hero {
+  background: var(--ink-900);
+  overflow: hidden;
+}
+
+.split {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 640px;
+}
+
+.copyPane {
+  background: linear-gradient(160deg, var(--ink-900) 55%, var(--ink-700) 100%);
+  padding-top: 140px;
+  padding-bottom: 56px;
+  position: relative;
+  z-index: 2;
+}
+
+.copyInner {
+  max-width: 640px;
+}
+
+.eyebrow {
+  color: var(--green-300);
+}
+
+.headline {
+  color: var(--white);
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-weight: 700;
+  margin-top: 18px;
+  letter-spacing: -0.01em;
+}
+
+.headline .gradient-text {
+  background: linear-gradient(90deg, var(--green-300), var(--white));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.subhead {
+  color: #c9d6e4;
+  font-size: 1.1rem;
+  margin-top: 20px;
+  max-width: 520px;
+  line-height: 1.6;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.primaryCta {
+  background: var(--green-600);
+  color: var(--white);
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: 999px;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.primaryCta:hover {
+  background: var(--green-300);
+  color: var(--ink-900);
+  transform: translateY(-2px);
+}
+
+.secondaryCta {
+  color: var(--white);
+  font-weight: 600;
+  padding: 14px 8px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+.secondaryCta:hover {
+  border-color: var(--green-300);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 48px 0 0;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statValue {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--green-300);
+}
+
+.statLabel {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #a9bacd;
+  line-height: 1.4;
+}
+
+.imagePane {
+  position: relative;
+  height: 320px;
+}
+
+.heroImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--ink-900) 0%, rgba(10, 37, 64, 0) 35%);
+}
+
+@media (min-width: 900px) {
+  .split {
+    flex-direction: row;
+    min-height: 720px;
+  }
+  .copyPane {
+    width: 56%;
+    padding-top: 180px;
+    /* Diagonal cut echoing the banner's angled panel */
+    clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+    padding-right: 80px;
+  }
+  .imagePane {
+    width: 44%;
+    height: auto;
+  }
+  .imageOverlay {
+    background: linear-gradient(90deg, var(--ink-900) 0%, rgba(10, 37, 64, 0) 30%);
+  }
+  .stats {
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 40px;
+  }
+}
