@@ -1,4 +1,4 @@
-import useScrollFade from "../../hooks/useScrollFade";
+import useScrollFade from "../src/hooks/useScrollFade";
 import styles from "./Services.module.css";
 
 const SERVICES = [
@@ -33,7 +33,7 @@ const SERVICES = [
     title: "ESG Strategy & Reporting",
     description:
       "We shape a practical ESG narrative and reporting framework that aligns with investor expectations and evolving disclosure requirements.",
-    image: "/src/assets/strategy.png",
+    image: "/strategy.png",
     highlights: [
       "Materiality reviews",
       "Disclosure alignment",

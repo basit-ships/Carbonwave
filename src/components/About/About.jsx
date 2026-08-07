@@ -3,8 +3,8 @@ import EmissionsCurve from "../EmissionsCurve/EmissionsCurve";
 import styles from "./About.module.css";
 
 // CUSTOMIZE: swap for the client's own licensed photography when available
-const ABOUT_IMAGE_PRIMARY = "/src/assets/solar-panels.avif";
-const ABOUT_IMAGE_SECONDARY = "/src/assets/consulting.png";
+const ABOUT_IMAGE_PRIMARY = "/solar-panels.avif";
+const ABOUT_IMAGE_SECONDARY = "/consulting.png";
 
 // CUSTOMIZE: firm credentials / differentiators
 const CREDENTIALS = [
