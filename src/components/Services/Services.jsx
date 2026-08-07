@@ -1,4 +1,4 @@
-import useScrollFade from "../src/hooks/useScrollFade";
+import useScrollFade from "../../hooks/useScrollFade";
 import styles from "./Services.module.css";
 
 const SERVICES = [
