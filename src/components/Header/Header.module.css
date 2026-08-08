@@ -52,7 +52,7 @@
 .navLinkLight {
   font-weight: 600;
   font-size: 0.95rem;
-  color: var(--ink-800);
+  color: white;
   padding: 8px 4px;
   position: relative;
 }

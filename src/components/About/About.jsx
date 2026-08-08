@@ -3,8 +3,8 @@ import EmissionsCurve from "../EmissionsCurve/EmissionsCurve";
 import styles from "./About.module.css";
 
 // CUSTOMIZE: swap for the client's own licensed photography when available
-const ABOUT_IMAGE_PRIMARY = "/solar-panels.avif";
-const ABOUT_IMAGE_SECONDARY = "/consulting.png";
+const ABOUT_IMAGE_PRIMARY = "/photo.webp";
+const ABOUT_IMAGE_SECONDARY = "/consulting.webp";
 
 // CUSTOMIZE: firm credentials / differentiators
 const CREDENTIALS = [
@@ -21,21 +21,6 @@ export default function About() {
     <section id="about" className={styles.about}>
       <EmissionsCurve />
       <div className={`container ${styles.grid}`}>
-        <div ref={imgRef} className={`fade-in ${styles.imageCluster}`}>
-          <img
-            src={ABOUT_IMAGE_PRIMARY}
-            alt="Solar panel installation in a green field"
-            className={styles.imgPrimary}
-            loading="lazy"
-          />
-          <img
-            src={ABOUT_IMAGE_SECONDARY}
-            alt="CarbonWave advisors reviewing a client's emissions data"
-            className={styles.imgSecondary}
-            loading="lazy"
-          />
-        </div>
-
         <div ref={textRef} className={`fade-in ${styles.copy}`}>
           <p className="eyebrow">About the Firm</p>
           {/* CUSTOMIZE: firm story */}
@@ -64,6 +49,21 @@ export default function About() {
               </div>
             ))}
           </div>
+        </div>
+
+        <div ref={imgRef} className={`fade-in ${styles.imageCluster}`}>
+          <img
+            src={ABOUT_IMAGE_PRIMARY}
+            alt="Solar panel installation in a green field"
+            className={styles.imgPrimary}
+            loading="lazy"
+          />
+          <img
+            src={ABOUT_IMAGE_SECONDARY}
+            alt="CarbonWave advisors reviewing a client's emissions data"
+            className={styles.imgSecondary}
+            loading="lazy"
+          />
         </div>
       </div>
     </section>

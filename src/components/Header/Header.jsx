@@ -8,7 +8,7 @@ const NAV_LINKS = [
   { label: "Services", href: "#services" },
   { label: "About", href: "#about" },
   { label: "Results", href: "#testimonials" },
-  { label: "Contact", href: "#contact" },
+  { label: "News", href: "#news" },
 ];
 
 export default function Header() {

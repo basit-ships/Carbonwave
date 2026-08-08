@@ -1,16 +1,15 @@
-import EmissionsCurve from '../EmissionsCurve/EmissionsCurve'
-import styles from './Hero.module.css'
+import EmissionsCurve from "../EmissionsCurve/EmissionsCurve";
+import styles from "./Hero.module.css";
 
 // CUSTOMIZE: swap this Unsplash URL for the client's own licensed photography when available
-const HERO_IMAGE =
-  'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1800&q=80'
+const HERO_IMAGE = "/plants.webp";
 
 // CUSTOMIZE: these are placeholder stats — replace with the firm's real figures
 const STATS = [
-  { value: '38%', label: 'avg. emissions cut in year one' },
-  { value: '120+', label: 'organizations advised' },
-  { value: 'Net-Zero', label: 'pathways charted since 2019' },
-]
+  { value: "38%", label: "avg. emissions cut in year one" },
+  { value: "120+", label: "organizations advised" },
+  { value: "Net-Zero", label: "pathways charted since 2019" },
+];
 
 export default function Hero() {
   return (
@@ -18,7 +17,9 @@ export default function Hero() {
       <div className={styles.split}>
         <div className={styles.copyPane}>
           <div className={`container ${styles.copyInner}`}>
-            <p className={`eyebrow ${styles.eyebrow}`}>Sustainability Advisory</p>
+            <p className={`eyebrow ${styles.eyebrow}`}>
+              Sustainability Advisory
+            </p>
             {/* CUSTOMIZE: headline */}
             <h1 className={styles.headline}>
               Charting your path <br />
@@ -62,5 +63,5 @@ export default function Hero() {
 
       <EmissionsCurve />
     </section>
-  )
+  );
 }

@@ -7,8 +7,7 @@ const SERVICES = [
     title: "Carbon Market Advisory",
     description:
       "We help teams navigate carbon credits, portfolio strategy, and procurement decisions with clarity, from offset quality to market timing.",
-    image:
-      "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1400&q=80",
+    image: "/carbon-market-advisory.webp",
     highlights: [
       "Market intelligence",
       "Offset quality review",
@@ -33,7 +32,7 @@ const SERVICES = [
     title: "ESG Strategy & Reporting",
     description:
       "We shape a practical ESG narrative and reporting framework that aligns with investor expectations and evolving disclosure requirements.",
-    image: "/strategy.png",
+    image: "/strategy.webp",
     highlights: [
       "Materiality reviews",
       "Disclosure alignment",
