@@ -7,26 +7,23 @@ const TESTIMONIALS = [
   {
     quote:
       "CarbonWave turned a vague net-zero pledge into a roadmap our board could actually approve — with milestones, budgets, and owners attached.",
-    name: "A. Mensah",
+    name: "Anita Mensah",
     title: "VP Operations, regional manufacturing group",
-    image:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80",
+    image: "anita.jpg",
   },
   {
     quote:
       "Their footprint assessment found Scope 3 sources we hadn't even considered. The reporting package alone was worth the engagement.",
-    name: "S. Boateng",
+    name: "Stephen Boateng",
     title: "Head of Sustainability, logistics firm",
-    image:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80",
+    image: "stephen.avif",
   },
   {
     quote:
       "We went into a regulatory audit fully prepared for the first time, thanks to the documentation CarbonWave helped us build.",
-    name: "R. Owusu",
+    name: "Richard Owusu",
     title: "CFO, energy services company",
-    image:
-      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80",
+    image: "richard.avif",
   },
 ];
 

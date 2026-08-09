@@ -19,8 +19,7 @@ const SERVICES = [
     title: "Carbon Footprint Assessments",
     description:
       "We build a measured baseline for Scope 1, 2, and 3 emissions so your teams can act with confidence and report with precision.",
-    image:
-      "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1400&q=80",
+    image: "/carbon-footprint.avif",
     highlights: [
       "Operations mapping",
       "Data quality checks",
@@ -44,8 +43,7 @@ const SERVICES = [
     title: "Emissions Reduction Roadmaps",
     description:
       "We turn sustainability goals into phased, budget-aware roadmaps with clear milestones, accountable owners, and measurable outcomes.",
-    image:
-      "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1400&q=80",
+    image: "/emissions-reduction.avif",
     highlights: [
       "Priority initiatives",
       "Budget planning",
@@ -57,8 +55,7 @@ const SERVICES = [
     title: "Regulatory Compliance Support",
     description:
       "We keep your organization ahead of changing rules with structured monitoring, documentation support, and audit-ready guidance.",
-    image:
-      "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1400&q=80",
+    image: "/regulatory-compliance.avif",
     highlights: [
       "Monitoring and alerts",
       "Compliance documentation",

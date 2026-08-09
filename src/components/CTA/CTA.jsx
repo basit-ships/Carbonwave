@@ -1,25 +1,25 @@
-import useScrollFade from '../../hooks/useScrollFade'
-import EmissionsCurve from '../EmissionsCurve/EmissionsCurve'
-import ContactForm from '../ContactForm/ContactForm'
-import styles from './CTA.module.css'
+import useScrollFade from "../../hooks/useScrollFade";
+import EmissionsCurve from "../EmissionsCurve/EmissionsCurve";
+import ContactForm from "../ContactForm/ContactForm";
+import styles from "./CTA.module.css";
 
 // CUSTOMIZE: contact details
 const CONTACT = {
-  email: 'info@carbonwaveconsulting.com',
-  phone: '+233 50 497 9282',
-  website: 'www.carbonwaveconsulting.com',
-}
+  email: "info@carbonwaveconsulting.com",
+  phone: "+233 50 497 9292",
+  website: "www.carbonwaveconsulting.com",
+};
 
 export default function CTA() {
-  const copyRef = useScrollFade()
-  const formRef = useScrollFade()
+  const copyRef = useScrollFade();
+  const formRef = useScrollFade();
 
   return (
     <section id="contact" className={styles.cta}>
       <EmissionsCurve flip />
       <div className={`container ${styles.grid}`}>
         <div ref={copyRef} className={`fade-in ${styles.copy}`}>
-          <p className="eyebrow" style={{ color: 'var(--green-300)' }}>
+          <p className="eyebrow" style={{ color: "var(--green-300)" }}>
             Get in Touch
           </p>
           <h2 className={styles.title}>
@@ -37,11 +37,17 @@ export default function CTA() {
             </li>
             <li>
               <span aria-hidden="true">☎</span>
-              <a href={`tel:${CONTACT.phone.replace(/\s+/g, '')}`}>{CONTACT.phone}</a>
+              <a href={`tel:${CONTACT.phone.replace(/\s+/g, "")}`}>
+                {CONTACT.phone}
+              </a>
             </li>
             <li>
               <span aria-hidden="true">🌐</span>
-              <a href={`https://${CONTACT.website}`} target="_blank" rel="noreferrer">
+              <a
+                href={`https://${CONTACT.website}`}
+                target="_blank"
+                rel="noreferrer"
+              >
                 {CONTACT.website}
               </a>
             </li>
@@ -53,5 +59,5 @@ export default function CTA() {
         </div>
       </div>
     </section>
-  )
+  );
 }

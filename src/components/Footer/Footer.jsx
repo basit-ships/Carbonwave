@@ -25,7 +25,7 @@ const SERVICE_LINKS = [
 const CONTACT = {
   website: "www.carbonwaveconsulting.com",
   email: "info@carbonwaveconsulting.com",
-  phone: "+233 50 497 9282",
+  phone: "+233 50 497 9292",
   location: "Accra, Ghana",
   hours: "Mon to Fri, 08:00 to 17:00 GMT",
 };
