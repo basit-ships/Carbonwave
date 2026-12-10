@@ -30,6 +30,8 @@ const CONTACT = {
   hours: "Mon to Fri, 08:00 to 17:00 GMT",
 };
 
+const EMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT.email)}`;
+
 // CUSTOMIZE: social links — point href at the firm's real profiles
 const SOCIAL_LINKS = [
   {
@@ -64,7 +66,7 @@ const SOCIAL_LINKS = [
   },
   {
     label: "Email",
-    href: `mailto:${CONTACT.email}`,
+    href: EMAIL_COMPOSE_URL,
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -107,6 +109,8 @@ export default function Footer() {
                 href={s.href}
                 className={styles.socialButton}
                 aria-label={s.label}
+                target={s.label === "Email" ? "_blank" : undefined}
+                rel={s.label === "Email" ? "noopener noreferrer" : undefined}
               >
                 {s.icon}
               </a>
@@ -141,7 +145,13 @@ export default function Footer() {
           >
             {CONTACT.website}
           </a>
-          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          <a
+            href={EMAIL_COMPOSE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {CONTACT.email}
+          </a>
           <a href={`tel:${CONTACT.phone.replace(/\s+/g, "")}`}>
             {CONTACT.phone}
           </a>

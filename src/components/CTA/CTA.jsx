@@ -10,6 +10,8 @@ const CONTACT = {
   website: "www.carbonwaveconsulting.com",
 };
 
+const EMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT.email)}`;
+
 export default function CTA() {
   const copyRef = useScrollFade();
   const formRef = useScrollFade();
@@ -33,7 +35,13 @@ export default function CTA() {
           <ul className={styles.contactList}>
             <li>
               <span aria-hidden="true">✉</span>
-              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+              <a
+                href={EMAIL_COMPOSE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {CONTACT.email}
+              </a>
             </li>
             <li>
               <span aria-hidden="true">☎</span>
