@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react'
 import styles from './ContactForm.module.css'
 
 const RECIPIENT_EMAIL = 'info@carbonwaveconsulting.com'
+const EMPTY_VALUES = { name: '', email: '', company: '', message: '' }
 
 export default function ContactForm() {
   const [status, setStatus] = useState('idle')
   const [error, setError] = useState('')
-  const [values, setValues] = useState({ name: '', email: '', company: '', message: '' })
+  const [values, setValues] = useState({ ...EMPTY_VALUES })
+  const [submittedName, setSubmittedName] = useState('')
 
   useEffect(() => {
     if (status !== 'submitted') return
@@ -24,15 +26,16 @@ export default function ContactForm() {
     e.preventDefault()
     setStatus('sending')
     setError('')
+    const firstName = values.name.split(' ')[0] || 'there'
 
     try {
       const response = await fetch(`https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
+          'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
+        body: new URLSearchParams({
           ...values,
           _subject: 'New website enquiry',
         }),
@@ -43,6 +46,8 @@ export default function ContactForm() {
         throw new Error('The form service did not accept the message.')
       }
 
+      setSubmittedName(firstName)
+      setValues({ ...EMPTY_VALUES })
       setStatus('submitted')
     } catch {
       setStatus('idle')
@@ -58,7 +63,7 @@ export default function ContactForm() {
         <div className={styles.success} role="status">
           <h3>Message sent</h3>
           <p>
-            Thanks, {values.name.split(' ')[0] || 'there'} — we'll be in touch
+            Thanks, {submittedName} — we'll be in touch
             within one business day.
           </p>
         </div>
