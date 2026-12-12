@@ -1,83 +1,127 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import styles from './ContactForm.module.css'
 
+const RECIPIENT_EMAIL = 'info@carbonwaveconsulting.com'
+
 export default function ContactForm() {
-  const [status, setStatus] = useState('idle') // idle | submitted
+  const [status, setStatus] = useState('idle')
+  const [error, setError] = useState('')
   const [values, setValues] = useState({ name: '', email: '', company: '', message: '' })
+
+  useEffect(() => {
+    if (status !== 'submitted') return
+
+    const timeout = setTimeout(() => setStatus('idle'), 10000)
+    return () => clearTimeout(timeout)
+  }, [status])
 
   const handleChange = (e) => {
     const { name, value } = e.target
     setValues((v) => ({ ...v, [name]: value }))
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    // NOTE: no backend is wired up. Replace this handler with a call to
-    // your form endpoint (Formspree, a serverless function, your CRM, etc).
-    setStatus('submitted')
-  }
+    setStatus('sending')
+    setError('')
 
-  if (status === 'submitted') {
-    return (
-      <div className={styles.success} role="status">
-        <h3>Message sent</h3>
-        <p>Thanks, {values.name.split(' ')[0] || 'there'} — we'll be in touch within one business day.</p>
-      </div>
-    )
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          ...values,
+          _subject: 'New website enquiry',
+        }),
+      })
+      const result = await response.json()
+
+      if (!response.ok || !result.success) {
+        throw new Error('The form service did not accept the message.')
+      }
+
+      setStatus('submitted')
+    } catch {
+      setStatus('idle')
+      setError(
+        `We couldn't send your message. Please try again or email us directly at ${RECIPIENT_EMAIL}.`,
+      )
+    }
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit} noValidate>
-      <div className={styles.row}>
+    <>
+      {status === 'submitted' && (
+        <div className={styles.success} role="status">
+          <h3>Message sent</h3>
+          <p>
+            Thanks, {values.name.split(' ')[0] || 'there'} — we'll be in touch
+            within one business day.
+          </p>
+        </div>
+      )}
+
+      <form className={styles.form} onSubmit={handleSubmit}>
+        <div className={styles.row}>
+          <label className={styles.field}>
+            <span className={styles.label}>Name</span>
+            <input
+              type="text"
+              name="name"
+              required
+              value={values.name}
+              onChange={handleChange}
+              autoComplete="name"
+              disabled={status === 'sending'}
+            />
+          </label>
+          <label className={styles.field}>
+            <span className={styles.label}>Work email</span>
+            <input
+              type="email"
+              name="email"
+              required
+              value={values.email}
+              onChange={handleChange}
+              autoComplete="email"
+              disabled={status === 'sending'}
+            />
+          </label>
+        </div>
+
         <label className={styles.field}>
-          <span className={styles.label}>Name</span>
+          <span className={styles.label}>Company</span>
           <input
             type="text"
-            name="name"
-            required
-            value={values.name}
+            name="company"
+            value={values.company}
             onChange={handleChange}
-            autoComplete="name"
+            autoComplete="organization"
+            disabled={status === 'sending'}
           />
         </label>
+
         <label className={styles.field}>
-          <span className={styles.label}>Work email</span>
-          <input
-            type="email"
-            name="email"
+          <span className={styles.label}>What are you looking to solve?</span>
+          <textarea
+            name="message"
+            rows={4}
             required
-            value={values.email}
+            value={values.message}
             onChange={handleChange}
-            autoComplete="email"
+            disabled={status === 'sending'}
           />
         </label>
-      </div>
 
-      <label className={styles.field}>
-        <span className={styles.label}>Company</span>
-        <input
-          type="text"
-          name="company"
-          value={values.company}
-          onChange={handleChange}
-          autoComplete="organization"
-        />
-      </label>
+        {error && <p className={styles.error} role="alert">{error}</p>}
 
-      <label className={styles.field}>
-        <span className={styles.label}>What are you looking to solve?</span>
-        <textarea
-          name="message"
-          rows={4}
-          required
-          value={values.message}
-          onChange={handleChange}
-        />
-      </label>
-
-      <button type="submit" className={styles.submit}>
-        Send message
-      </button>
-    </form>
+        <button type="submit" className={styles.submit} disabled={status === 'sending'}>
+          {status === 'sending' ? 'Sending…' : 'Send message'}
+        </button>
+      </form>
+    </>
   )
 }

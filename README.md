@@ -49,11 +49,12 @@ The main ones:
 - About — Gabriel, solar panels; Vitaly Gariev, office meeting (Unsplash License, free to use)
 
 ### Contact form
-`ContactForm.jsx` is fully functional client-side (validation, state) but has
-**no backend** — this is a static site. Wire `handleSubmit` in that file to:
-- a form service (Formspree, Getform, Basin), or
-- a serverless function / API route on your host, or
-- your CRM's inbound webhook.
+The contact form submits to FormSubmit, which emails enquiries to
+`info@carbonwaveconsulting.com`. On the first submission, FormSubmit sends a
+verification email to that inbox; the recipient must approve it before form
+submissions are delivered. The service processes the submitted contact details.
+For a different recipient or a self-hosted setup, update `ContactForm.jsx` or
+replace its submission request with your serverless function or CRM endpoint.
 
 ## Local development
 
